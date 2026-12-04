@@ -1,0 +1,30 @@
+{
+  "volume": {
+    "volume_ratio": 0.26,
+    "action": "WARN"
+  },
+  "freshness": {
+    "age_minutes": 19.0,
+    "action": "WARN"
+  },
+  "baseline": {
+    "expected": 981.33,
+    "lower": 861.13,
+    "upper": 1101.53,
+    "z_score": -18.0,
+    "action": "WARN"
+  },
+  "distribution": {
+    "share": 0.04,
+    "expected": 0.22,
+    "lower": 0.19,
+    "upper": 0.25,
+    "z_score": -18.0,
+    "action": "WARN"
+  },
+  "slo": {
+    "sli": 0.995,
+    "budget_remaining": 0.5,
+    "action": "PASS"
+  }
+}

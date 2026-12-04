@@ -1,6 +1,6 @@
 # Phần mở rộng
 
-Các điểm vào dưới đây là TODO chưa cài. Cách kiểm và tính điểm ở [STRETCH](../docs/STRETCH.md).
+Các mục S6–S10, S13 và S14 đã triển khai, tổng 10 điểm theo rubric. Cách kiểm và tính điểm ở [STRETCH](../docs/STRETCH.md).
 
 | Mã | Lệnh hoặc điểm vào | Bằng chứng |
 |---|---|---|
@@ -20,3 +20,59 @@ Các điểm vào dưới đây là TODO chưa cài. Cách kiểm và tính đi�
 | S14 | `retention.contract_retention_days`, `retention_plan`, `dsar_deadlines` | Kế hoạch retention và hạn DSAR |
 
 `ol_facets.py` là helper có sẵn để kiểm facet parent và jobType theo schema đã vendor.
+
+
+## Tái tạo bằng chứng bonus
+
+Chạy từ thư mục lab với môi trường Python đã cài. Phép kiểm đọc metric bằng parser cần `prometheus-client==0.26.0` từ extra `obs`.
+
+```sh
+python -m pytest tests/stretch/test_s6_s8.py tests/stretch/test_s9_s10.py tests/stretch/test_s11_s14.py -q \
+  -k 's6_s8 or s9_s10 or s13_ or s14_' --junitxml=results/stretch/bonus-tests.xml
+python stretch/erasure.py
+python - <<'PYTHON'
+from lib.io import read_json, write_json, write_text
+from lib.paths import FIXTURES, RESULTS
+from stretch import escalation, quality_metrics, retention, training_gate, unit_drift, volume
+
+out = RESULTS / "stretch"
+signals = read_json(FIXTURES / "s6/signals.json")
+vol, dist = signals["volume"], signals["distribution"]
+cutoff = "2026-12-03T02:00:00Z"
+training_rows = [
+    {"order_id": "O-1", "feature_id": "late", "split": "train",
+     "available_at": "2026-12-03T02:00:01Z", "prediction_at": cutoff},
+    {"order_id": "O-1", "feature_id": "ok", "split": "test",
+     "available_at": cutoff, "prediction_at": cutoff},
+]
+units = read_json(FIXTURES / "s9/contracts.json")
+charter = read_json(FIXTURES / "s10/charter.json")
+metrics = read_json(FIXTURES / "s13/quality.json")
+policy = read_json(FIXTURES / "s14/retention.json")
+
+write_json(out / "signals.json", {
+    "volume": volume.volume_check(vol["normal"], vol["observed"]),
+    "freshness": volume.freshness_check(**signals["freshness"]),
+    "baseline": volume.baseline_band(vol["history"], vol["observed"]),
+    "distribution": volume.distribution_check(dist["history"], dist["observed"]),
+    "slo": volume.slo_check(**signals["slo"]),
+})
+write_json(out / "training_gate.json", training_gate.check_training(training_rows))
+write_json(out / "unit_drift.json", {
+    "changes": unit_drift.classify_unit_change(units["base"], units["candidate"]),
+    "measurement": unit_drift.unit_drift_check(units["baseline_values"], units["observed_values"]),
+})
+write_json(out / "escalation.json", {
+    "raci": escalation.validate_raci(charter["change_raci"]),
+    "incident": escalation.escalation_decision(charter["incident"], charter),
+})
+for action in ("WARN", "HOLD"):
+    write_text(out / f"quality_{action.lower()}.prom",
+               quality_metrics.render_metrics(metrics["rules"], action, metrics["finished_at"]))
+write_json(out / "retention.json", {
+    "contract_days": retention.contract_retention_days(policy["contract"]),
+    "plan": retention.retention_plan(policy["assets"], policy["now"]),
+    "delete_deadlines": retention.dsar_deadlines("delete", "2026-12-30T09:00:00Z", policy["holidays"]),
+})
+PYTHON
+```

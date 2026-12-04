@@ -1,0 +1,12 @@
+# HELP n20_quality_rule_pass_ratio Fraction of eligible units that passed.
+# TYPE n20_quality_rule_pass_ratio gauge
+n20_quality_rule_pass_ratio{dimension="accuracy",rule_id="Q01"} 1.0
+n20_quality_rule_pass_ratio{dimension="completeness",rule_id="Q03"} 0.9825
+# HELP n20_quality_rule_eligible_rows Number of eligible units.
+# TYPE n20_quality_rule_eligible_rows gauge
+n20_quality_rule_eligible_rows{dimension="validity",rule_id="Q\"07"} 0
+n20_quality_rule_eligible_rows{dimension="accuracy",rule_id="Q01"} 412
+n20_quality_rule_eligible_rows{dimension="completeness",rule_id="Q03"} 400
+# HELP n20_quality_batch_action_level Batch action severity level.
+# TYPE n20_quality_batch_action_level gauge
+n20_quality_batch_action_level 3

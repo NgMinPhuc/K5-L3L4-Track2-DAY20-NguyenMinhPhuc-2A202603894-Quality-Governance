@@ -1,0 +1,23 @@
+{
+  "raci": {
+    "valid": true,
+    "accountable": "orders_owner"
+  },
+  "incident": {
+    "incident_id": "INC-20",
+    "decider": "orders_owner",
+    "exception_approver": "data_council",
+    "respond_by": "2026-12-04T07:40:00Z",
+    "notify": [
+      "cancel_training_set"
+    ],
+    "consulted": [
+      "privacy_officer"
+    ],
+    "evidence": [
+      "results/gate.json",
+      "results/ci/summary.json",
+      "results/lineage/full/events.jsonl"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "changes": [
+    {
+      "column": "ship_distance",
+      "from": "km",
+      "to": "m",
+      "change": "major"
+    }
+  ],
+  "measurement": {
+    "median_ratio": 1000.0,
+    "action": "BLOCK"
+  }
+}

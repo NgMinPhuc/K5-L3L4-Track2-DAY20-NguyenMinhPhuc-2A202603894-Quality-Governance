@@ -1,0 +1,57 @@
+{
+  "contract_days": {
+    "customers": 1095,
+    "quarantine.orders": 30
+  },
+  "plan": [
+    {
+      "id": "agent_cache",
+      "action": "policy_violation",
+      "expires_at": null
+    },
+    {
+      "id": "breach_inc19",
+      "action": "purge",
+      "expires_at": "2026-06-15T00:00:00Z"
+    },
+    {
+      "id": "breach_inc20",
+      "action": "policy_violation",
+      "expires_at": null
+    },
+    {
+      "id": "breach_open",
+      "action": "policy_violation",
+      "expires_at": null
+    },
+    {
+      "id": "customers_2023",
+      "action": "purge",
+      "expires_at": "2026-10-31T00:00:00Z"
+    },
+    {
+      "id": "customers_2024",
+      "action": "keep",
+      "expires_at": "2027-06-01T00:00:00Z"
+    },
+    {
+      "id": "daily_revenue",
+      "action": "keep",
+      "expires_at": null
+    },
+    {
+      "id": "dispute_2022",
+      "action": "retain_legal_hold",
+      "expires_at": "2025-01-09T00:00:00Z"
+    },
+    {
+      "id": "quarantine_old",
+      "action": "purge",
+      "expires_at": "2026-10-31T00:00:00Z"
+    }
+  ],
+  "delete_deadlines": {
+    "respond_by": "2027-01-05T09:00:00Z",
+    "complete_by": "2027-01-19T09:00:00Z"
+  }
+}
